@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101827">
+    <title>Weatherly Pro | Weather Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <a class="brand" href="#">☀ Weatherly<span>Pro</span></a>
+
+        <p class="menu-label">MENU</p>
+        <button class="nav-item active">⌂ <span>Dashboard</span></button>
+        <button class="nav-item" id="locationButton">◎ <span>My Location</span></button>
+
+        <p class="menu-label">PREFERENCES</p>
+        <button class="nav-item" id="unitButton">℃ <span>Switch to °F</span></button>
+        <button class="nav-item" id="themeButton">☾ <span>Light Mode</span></button>
+
+        <div class="sidebar-bottom">
+            <p>Weather data</p>
+            <strong>Open-Meteo API</strong>
+            <small>Weatherly Pro · 2026</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Weather Dashboard</h1>
+                <p>Track weather around the world.</p>
+            </div>
+
+            <div class="search-area">
+                <form id="searchForm">
+                    <input id="cityInput" type="text" placeholder="Search any city..." autocomplete="off" required>
+                    <button type="submit">Search</button>
+                </form>
+                <div id="suggestions" class="suggestions"></div>
+            </div>
+        </header>
+
+        <div id="message" class="message"></div>
+
+        <section class="hero-card">
+            <div class="hero-left">
+                <p class="eyebrow">CURRENT WEATHER</p>
+                <h2 id="cityName">Dhaka</h2>
+                <p id="countryName">Bangladesh</p>
+
+                <div class="temperature-row">
+                    <h3 id="temperature">--°</h3>
+                    <div>
+                        <div id="condition">Loading...</div>
+                        <small id="feelsLike">Feels like --°</small>
+                    </div>
+                </div>
+
+                <p class="updated" id="updated">Loading weather data...</p>
+            </div>
+
+            <div class="hero-right">
+                <div id="weatherIcon">🌤️</div>
+                <button id="favoriteButton" class="favorite-button">☆ Add to Favorites</button>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <h2>Today's Highlights</h2>
+                    <p>Essential weather information</p>
+                </div>
+            </div>
+
+            <div class="highlight-grid">
+                <article class="stat-card">
+                    <span>💧</span>
+                    <p>Humidity</p>
+                    <h3 id="humidity">--%</h3>
+                </article>
+
+                <article class="stat-card">
+                    <span>💨</span>
+                    <p>Wind Speed</p>
+                    <h3 id="wind">-- km/h</h3>
+                </article>
+
+                <article class="stat-card">
+                    <span>🌡️</span>
+                    <p>UV Index</p>
+                    <h3 id="uv">--</h3>
+                </article>
+
+                <article class="stat-card">
+                    <span>🌫️</span>
+                    <p>Air Quality</p>
+                    <h3 id="aqi">--</h3>
+                    <small id="aqiLabel">AQI</small>
+                </article>
+
+                <article class="stat-card">
+                    <span>🌅</span>
+                    <p>Sunrise</p>
+                    <h3 id="sunrise">--:--</h3>
+                </article>
+
+                <article class="stat-card">
+                    <span>🌇</span>
+                    <p>Sunset</p>
+                    <h3 id="sunset">--:--</h3>
+                </article>
+            </div>
+        </section>
+
+        <section class="section forecast-section">
+            <div class="section-heading">
+                <div>
+                    <h2>24-Hour Forecast</h2>
+                    <p>Temperature throughout the day</p>
+                </div>
+            </div>
+            <div class="chart-card">
+                <canvas id="temperatureChart"></canvas>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <h2>7-Day Forecast</h2>
+                    <p>Weather for the upcoming days</p>
+                </div>
+            </div>
+            <div id="weeklyForecast" class="weekly-forecast"></div>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <h2>Favorite Cities</h2>
+                    <p>Your saved locations</p>
+                </div>
+            </div>
+            <div id="favorites" class="favorites-grid"></div>
+        </section>
+
+        <footer>
+            Made with ❤️ using Open-Meteo
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
