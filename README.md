@@ -2,6 +2,10 @@
 
 A modern, responsive weather dashboard that helps you explore real-time weather conditions and forecasts for cities around the world.
 
+## 📸 Preview
+
+![Weatherly Pro Preview](weatherly-preview.png)
+
 ## 🚀 Live Demo
 
 [View Weatherly Pro](https://mridula-mriduuu.github.io/weatherly-pro/)
